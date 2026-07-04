@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Maya Sekar Alit - SMAN 1 Sukasada</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Cinzel:wght@600;700;800&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            overflow: hidden; /* Mencegah scrolling sesuai standar 16:9 */
+        }
+        
+        .header-title {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Aspek Rasio Kontainer Utama 16:9 */
+        .ratio-container {
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            max-width: 1200px;
+            max-height: 675px;
+        }
+
+        /* Custom Scrollbar untuk area detail di dalam tab jika dibutuhkan */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(30, 27, 75, 0.5);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #f59e0b;
+            border-radius: 10px;
+        }
+
+        /* Animasi Tombol & Detak Tradisional */
+        @keyframes pulse-gold {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+            50% { transform: scale(1.05); box-shadow: 0 0 20px 8px rgba(245, 158, 11, 0.4); }
+        }
+        .pulse-btn {
+            animation: pulse-gold 2.5s infinite;
+        }
+
+        /* Efek Transisi Layar */
+        .screen-transition {
+            transition: all 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex items-center justify-center p-2 sm:p-4 text-slate-100 selection:bg-amber-500 selection:text-slate-900">
+
+    <!-- Container Utama (16:9 aspect ratio) -->
+    <div class="ratio-container bg-slate-900/95 backdrop-blur-md rounded-2xl border border-amber-500/30 shadow-2xl flex flex-col justify-between overflow-hidden relative">
+        
+        <!-- Ornamen Bali Pojok Kiri Atas -->
+        <div class="absolute top-0 left-0 w-16 h-16 border-t-4 border-l-4 border-amber-500/50 rounded-tl-2xl pointer-events-none z-20"></div>
+        <!-- Ornamen Bali Pojok Kanan Atas -->
+        <div class="absolute top-0 right-0 w-16 h-16 border-t-4 border-r-4 border-amber-500/50 rounded-tr-2xl pointer-events-none z-20"></div>
+        <!-- Ornamen Bali Pojok Kiri Bawah -->
+        <div class="absolute bottom-0 left-0 w-16 h-16 border-b-4 border-l-4 border-amber-500/50 rounded-bl-2xl pointer-events-none z-20"></div>
+        <!-- Ornamen Bali Pojok Kanan Bawah -->
+        <div class="absolute bottom-0 right-0 w-16 h-16 border-b-4 border-r-4 border-amber-500/50 rounded-br-2xl pointer-events-none z-20"></div>
+
+        <!-- ============================================== -->
+        <!-- SCREEN 1: WELCOME SCREEN (TAMPILAN AWAL MULAI) -->
+        <!-- ============================================== -->
+        <div id="screen-welcome" class="absolute inset-0 bg-slate-950 flex flex-col items-center justify-center z-50 screen-transition p-8">
+            <!-- Balinese Gate/Border Mandala SVG -->
+            <div class="w-40 h-40 mb-4 text-amber-500 opacity-90">
+                <svg viewBox="0 0 100 100" class="w-full h-full fill-none stroke-current" stroke-width="2">
+                    <!-- Mandala & Gamelan Gong Design -->
+                    <circle cx="50" cy="50" r="45" stroke-dasharray="2,2"/>
+                    <circle cx="50" cy="50" r="38"/>
+                    <circle cx="50" cy="50" r="12" class="fill-amber-500/20"/>
+                    <circle cx="50" cy="50" r="5" class="fill-amber-500"/>
+                    <!-- Ornamen Pancaran -->
+                    <path d="M50 5 L50 20 M50 80 L50 95 M5 50 L20 50 M80 50 L95 50 M18 18 L29 29 M71 71 L82 82 M18 82 L29 71 M71 18 L82 29" stroke-width="3"/>
+                    <path d="M35 15 Q50 30 65 15 Q50 45 35 15 Z" class="fill-amber-500/10"/>
+                    <path d="M35 85 Q50 70 65 85 Q50 55 35 85 Z" class="fill-amber-500/10"/>
+                </svg>
+            </div>
+            
+            <h1 class="header-title text-3xl md:text-4xl font-extrabold text-center tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-500 to-yellow-300">
+                LAB MAYA SEKAR ALIT
+            </h1>
+            <p class="text-xs md:text-sm text-slate-400 font-semibold uppercase tracking-widest mt-1">
+                Eksperimen Sastra Bali & Gamelan Virtual
+            </p>
+            <p class="text-[10px] text-slate-500 mt-0.5 font-medium">
+                Fase E Kelas X • SMA Negeri 1 Sukasada
+            </p>
+
+            <button onclick="startAppLoading()" class="pulse-btn mt-8 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-extrabold px-8 py-3.5 rounded-full text-sm tracking-widest uppercase transition-all duration-300 flex items-center gap-2">
+                <i data-lucide="play-circle" class="w-5 h-5"></i>
+                Mulai Belajar
+            </button>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- SCREEN 2: LOADING SCREEN                           -->
+        <!-- ============================================== -->
+        <div id="screen-loading" class="absolute inset-0 bg-slate-950 flex flex-col items-center justify-center z-40 hidden screen-transition p-8">
+            <div class="w-full max-w-md bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-xl text-center">
+                <!-- Circular Loading Spinner -->
+                <div class="relative w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+                    <div class="absolute inset-0 rounded-full border-4 border-amber-500/20 border-t-amber-500 animate-spin"></div>
+                    <i data-lucide="music-3" class="w-8 h-8 text-amber-500 animate-pulse"></i>
+                </div>
+                
+                <h3 id="loading-status" class="text-xs font-bold text-amber-400 uppercase tracking-widest mb-3">
+                    Menyelaraskan Gangsa & Suling...
+                </h3>
+                
+                <!-- Progress Bar -->
+                <div class="w-full bg-slate-950 h-3 rounded-full overflow-hidden border border-slate-800 p-0.5">
+                    <div id="loading-bar" class="bg-gradient-to-r from-amber-500 to-yellow-400 h-full w-0 rounded-full transition-all duration-100"></div>
+                </div>
+                <p id="loading-percentage" class="text-[10px] text-slate-500 mt-2 font-mono">0% Terisi</p>
+            </div>
+        </div>
+
+        <!-- HEADER UTAMA LAB -->
+        <header class="bg-gradient-to-r from-amber-600/20 via-slate-900 to-amber-600/20 px-6 py-3 border-b border-amber-500/30 flex justify-between items-center z-10">
+            <div class="flex items-center gap-3">
+                <div class="bg-amber-500 p-1.5 rounded-lg text-slate-950 shadow-md">
+                    <i data-lucide="music-4" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="header-title text-xl font-bold tracking-wider text-amber-400">LAB MAYA SEKAR ALIT</h1>
+                    <p class="text-[10px] text-slate-400 font-medium uppercase tracking-widest">Fase E Kelas X • SMAN 1 Sukasada</p>
+                </div>
+            </div>
+            
+            <!-- Indikator Suara & Reset -->
+            <div class="flex items-center gap-3">
+                <button id="sound-toggle" onclick="toggleMute()" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg border border-slate-700 text-xs transition duration-200">
+                    <i id="sound-icon" data-lucide="volume-2" class="w-4 h-4 text-amber-400"></i>
+                    <span id="sound-text">Suara: Aktif</span>
+                </button>
+                <button onclick="resetLab()" class="flex items-center gap-2 bg-rose-600 hover:bg-rose-500 px-3 py-1.5 rounded-lg text-xs font-semibold shadow-md hover:shadow-rose-600/20 transition duration-200">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    Reset Lab
+                </button>
+            </div>
+        </header>
+
+        <!-- AREA KONTEN (TAB VIEWPORTS) -->
+        <main class="flex-grow p-4 overflow-hidden relative flex flex-col justify-between">
+            
+            <!-- TAB 1: TEORI -->
+            <div id="tab-teori" class="tab-content h-full grid grid-cols-12 gap-4">
+                <div class="col-span-4 bg-slate-950/60 rounded-xl border border-slate-800 p-4 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-amber-500 tracking-wider uppercase">Materi Pokok</span>
+                        <h2 class="text-lg font-bold text-white mt-1 mb-2">Apa itu Sekar Alit?</h2>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Sekar Alit (juga dikenal sebagai Tembang Macapat di Bali) adalah sastra tembang Bali purwa yang diikat oleh aturan ketat yang dinamakan <strong class="text-amber-400">Padalingsa</strong>.
+                        </p>
+                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                            Padalingsa terdiri atas jumlah baris dalam satu bait (<span class="text-amber-400">Guru Gatra</span>), jumlah suku kata tiap baris (<span class="text-amber-400">Guru Bilangan</span>), dan bunyi vokal terakhir pada akhir baris (<span class="text-amber-400">Guru Dingdong</span>).
+                        </p>
+                    </div>
+                    <!-- Ilustrasi Gamelan Gangsa Bali SVG -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-lg p-2 flex items-center gap-3">
+                        <div class="w-12 h-12 shrink-0 text-amber-400">
+                            <svg viewBox="0 0 100 100" class="w-full h-full fill-none stroke-current" stroke-width="4">
+                                <!-- Gamelan Gangsa Keys -->
+                                <rect x="5" y="15" width="14" height="70" rx="2" class="fill-amber-500/20"/>
+                                <rect x="23" y="20" width="14" height="60" rx="2" class="fill-amber-500/20"/>
+                                <rect x="41" y="25" width="14" height="50" rx="2" class="fill-amber-500/20"/>
+                                <rect x="59" y="30" width="14" height="40" rx="2" class="fill-amber-500/20"/>
+                                <rect x="77" y="35" width="14" height="30" rx="2" class="fill-amber-500/20"/>
+                                <!-- Palu pemukul -->
+                                <path d="M45 85 L65 55 M60 50 L70 60" stroke="#f59e0b" stroke-width="6"/>
+                            </svg>
+                        </div>
+                        <div class="text-[10px] text-slate-400">
+                            Setiap gatra pupuh diiringi oleh bilah nada gamelan Bali yang bersumber dari laras Pelog atau Slendro.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-span-8 bg-slate-950/40 rounded-xl border border-slate-800/80 p-4 flex flex-col justify-between overflow-hidden">
+                    <h3 class="text-xs font-bold uppercase text-slate-400 mb-2">Jenis Sekar Alit Populer & Padalingsa</h3>
+                    <div class="grid grid-cols-2 gap-3 overflow-y-auto custom-scrollbar pr-1 flex-grow">
+                        
+                        <!-- Card 1: Ginada -->
+                        <div onclick="selectTeoriDetail('ginada')" class="cursor-pointer group bg-slate-900 hover:bg-slate-850 p-3 rounded-lg border border-slate-800 hover:border-amber-500/40 transition duration-200 flex justify-between items-center">
+                            <div>
+                                <h4 class="font-bold text-sm text-amber-400 group-hover:text-amber-300">Pupuh Ginada</h4>
+                                <p class="text-[10px] text-slate-400 mt-1">Padalingsa: 8a, 8i, 8a, 8u, 8a, 4i, 8a</p>
+                            </div>
+                            <button class="bg-amber-500/20 group-hover:bg-amber-500/30 p-2 rounded-full text-amber-400 transition">
+                                <i data-lucide="play" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Card 2: Ginanti -->
+                        <div onclick="selectTeoriDetail('ginanti')" class="cursor-pointer group bg-slate-900 hover:bg-slate-850 p-3 rounded-lg border border-slate-800 hover:border-amber-500/40 transition duration-200 flex justify-between items-center">
+                            <div>
+                                <h4 class="font-bold text-sm text-amber-400 group-hover:text-amber-300">Pupuh Ginanti</h4>
+                                <p class="text-[10px] text-slate-400 mt-1">Padalingsa: 8u, 8i, 8a, 8i, 8a, 8i</p>
+                            </div>
+                            <button class="bg-amber-500/20 group-hover:bg-amber-500/30 p-2 rounded-full text-amber-400 transition">
+                                <i data-lucide="play" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Card 3: Maskumambang -->
+                        <div onclick="selectTeoriDetail('maskumambang')" class="cursor-pointer group bg-slate-900 hover:bg-slate-850 p-3 rounded-lg border border-slate-800 hover:border-amber-500/40 transition duration-200 flex justify-between items-center">
+                            <div>
+                                <h4 class="font-bold text-sm text-amber-400 group-hover:text-amber-300">Pupuh Maskumambang</h4>
+                                <p class="text-[10px] text-slate-400 mt-1">Padalingsa: 4u, 8i, 6a, 8i, 8a</p>
+                            </div>
+                            <button class="bg-amber-500/20 group-hover:bg-amber-500/30 p-2 rounded-full text-amber-400 transition">
+                                <i data-lucide="play" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Card 4: Semarandana -->
+                        <div onclick="selectTeoriDetail('semarandana')" class="cursor-pointer group bg-slate-900 hover:bg-slate-850 p-3 rounded-lg border border-slate-800 hover:border-amber-500/40 transition duration-200 flex justify-between items-center">
+                            <div>
+                                <h4 class="font-bold text-sm text-amber-400 group-hover:text-amber-300">Pupuh Semarandana</h4>
+                                <p class="text-[10px] text-slate-400 mt-1">Padalingsa: 8i, 8a, 8o, 8a, 8a, 8i, 8u</p>
+                            </div>
+                            <button class="bg-amber-500/20 group-hover:bg-amber-500/30 p-2 rounded-full text-amber-400 transition">
+                                <i data-lucide="play" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Detail Teori yang Aktif -->
+                    <div id="teori-display" class="mt-3 bg-slate-950 p-3 rounded-lg border border-slate-800 text-xs">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-semibold text-amber-500" id="teori-title">Pilih Pupuh Diatas</span>
+                            <span class="text-[10px] text-slate-500" id="teori-sasmitan">Sasmitan (makna rasa)</span>
+                        </div>
+                        <p class="text-slate-300" id="teori-desc">Silakan klik salah satu pupuh untuk memicu deskripsi lengkap, karakter rasa (sasmita), serta simulasi nadanya.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: PROSEDUR -->
+            <div id="tab-prosedur" class="tab-content hidden h-full grid grid-cols-12 gap-4">
+                <div class="col-span-5 bg-slate-950/60 rounded-xl border border-slate-800 p-4 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-amber-500 tracking-wider uppercase">Langkah Eksperimen</span>
+                        <h2 class="text-lg font-bold text-white mt-1 mb-2">Panduan Simulasi Lab</h2>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Lab maya ini dirancang agar siswa dapat mempraktikkan penyusunan bait pupuh sesuai aturan padalingsa secara interaktif dan mendengarkan nada tembang.
+                        </p>
+                    </div>
+                    <!-- Lontar Aksara Bali SVG -->
+                    <div class="bg-slate-900 border border-slate-800 p-3 rounded-xl flex flex-col gap-2">
+                        <span class="text-[10px] font-bold text-amber-500 uppercase">Warisan Budaya Sastra</span>
+                        <div class="flex items-center gap-3">
+                            <svg viewBox="0 0 100 60" class="w-14 h-10 shrink-0 text-amber-500/80 fill-none stroke-current" stroke-width="2">
+                                <rect x="5" y="10" width="90" height="40" rx="3" class="fill-slate-950"/>
+                                <line x1="15" y1="20" x2="85" y2="20" stroke-dasharray="2,3"/>
+                                <line x1="15" y1="30" x2="85" y2="30"/>
+                                <line x1="15" y1="40" x2="85" y2="40" stroke-dasharray="2,3"/>
+                                <circle cx="50" cy="30" r="3" class="fill-amber-500"/>
+                            </svg>
+                            <span class="text-[10px] text-slate-400">Tembang ditulis pada daun lontar dengan pengrupak (pisau ukir khas Bali) sebelum dinyanyikan.</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-span-7 bg-slate-950/40 rounded-xl border border-slate-800/80 p-4 overflow-y-auto custom-scrollbar">
+                    <h3 class="text-xs font-bold uppercase text-slate-400 mb-3">Langkah Kerja Siswa:</h3>
+                    <div class="space-y-3">
+                        <div class="flex gap-3 items-start">
+                            <div class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 text-xs font-bold flex items-center justify-center shrink-0">1</div>
+                            <p class="text-xs text-slate-300 pt-0.5">Buka tab <strong class="text-amber-400">Simulasi</strong> untuk memulai praktikum digital mandiri.</p>
+                        </div>
+                        <div class="flex gap-3 items-start">
+                            <div class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 text-xs font-bold flex items-center justify-center shrink-0">2</div>
+                            <p class="text-xs text-slate-300 pt-0.5">Pilih salah satu <strong class="text-amber-400">Jenis Pupuh</strong> yang akan dieksperimenkan dari dropdown yang disediakan.</p>
+                        </div>
+                        <div class="flex gap-3 items-start">
+                            <div class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 text-xs font-bold flex items-center justify-center shrink-0">3</div>
+                            <p class="text-xs text-slate-300 pt-0.5">Susun potongan lirik lagu secara tepat berdasarkan aturan <strong class="text-amber-400">Padalingsa</strong> (panjang baris dan vokal akhir) yang tampil di indikator target.</p>
+                        </div>
+                        <div class="flex gap-3 items-start">
+                            <div class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 text-xs font-bold flex items-center justify-center shrink-0">4</div>
+                            <p class="text-xs text-slate-300 pt-0.5">Tekan tombol <strong class="text-amber-400">Cek Hasil</strong> untuk melakukan validasi otomatis oleh sistem lab.</p>
+                        </div>
+                        <div class="flex gap-3 items-start">
+                            <div class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 text-xs font-bold flex items-center justify-center shrink-0">5</div>
+                            <p class="text-xs text-slate-300 pt-0.5">Klik tombol <strong class="text-amber-400">Putar Melodi</strong> untuk mendengarkan lantunan melodi virtual dari pupuh yang telah tersusun benar.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: SIMULASI (MAIN INTERACTION) -->
+            <div id="tab-simulasi" class="tab-content hidden h-full grid grid-cols-12 gap-4">
+                
+                <!-- Panel Kiri: Pengaturan & Aturan Padalingsa -->
+                <div class="col-span-4 bg-slate-950/60 rounded-xl border border-slate-800 p-3 flex flex-col justify-between">
+                    <div>
+                        <label class="block text-[10px] font-bold text-amber-500 uppercase tracking-wider mb-1">Pilih Pupuh Eksperimen</label>
+                        <select id="simulasi-pupuh-select" onchange="loadSimulasiPupuh()" class="w-full bg-slate-900 border border-slate-700 text-xs rounded-lg p-2 text-white focus:outline-none focus:border-amber-500">
+                            <option value="ginada">Pupuh Ginada (Smaran/Sedih)</option>
+                            <option value="ginanti">Pupuh Ginanti (Senang/Asih)</option>
+                            <option value="maskumambang">Pupuh Maskumambang (Lara/Merana)</option>
+                        </select>
+
+                        <!-- Indikator Padalingsa Target -->
+                        <div class="mt-3">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Target Aturan Padalingsa</span>
+                            <div id="padalingsa-target-container" class="grid grid-cols-4 gap-1.5 mt-1.5">
+                                <!-- Diharsipkan dinamis via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Mini Gamelan Keyboard untuk interaksi instan -->
+                    <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-800">
+                        <span class="text-[9px] font-bold text-slate-500 block uppercase mb-1">Uji Coba Bilah Gamelan Bali (Pelog/Slendro)</span>
+                        <div class="flex gap-1">
+                            <button onclick="playGamelanNote(330)" class="flex-grow bg-amber-500/10 hover:bg-amber-500/30 border border-amber-500/30 p-1.5 rounded text-[10px] font-mono text-amber-400">Ding</button>
+                            <button onclick="playGamelanNote(392)" class="flex-grow bg-amber-500/10 hover:bg-amber-500/30 border border-amber-500/30 p-1.5 rounded text-[10px] font-mono text-amber-400">Dong</button>
+                            <button onclick="playGamelanNote(440)" class="flex-grow bg-amber-500/10 hover:bg-amber-500/30 border border-amber-500/30 p-1.5 rounded text-[10px] font-mono text-amber-400">Deng</button>
+                            <button onclick="playGamelanNote(493)" class="flex-grow bg-amber-500/10 hover:bg-amber-500/30 border border-amber-500/30 p-1.5 rounded text-[10px] font-mono text-amber-400">Dung</button>
+                            <button onclick="playGamelanNote(587)" class="flex-grow bg-amber-500/10 hover:bg-amber-500/30 border border-amber-500/30 p-1.5 rounded text-[10px] font-mono text-amber-400">Dang</button>
+                        </div>
+                    </div>
+
+                    <!-- Panel Evaluasi -->
+                    <div class="mt-1 pt-1.5 border-t border-slate-800/80">
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="text-xs font-semibold text-slate-400">Status Validasi</span>
+                            <span id="validation-badge" class="px-2 py-0.5 rounded text-[9px] font-extrabold bg-slate-800 text-slate-400 uppercase tracking-widest">Belum Dicek</span>
+                        </div>
+                        <div id="validation-feedback" class="bg-slate-900/80 border border-slate-800 rounded-lg p-2 min-h-[45px] flex items-center justify-center text-center text-xs text-slate-400 leading-snug">
+                            Silakan susun baris lirik di samping terlebih dahulu!
+                        </div>
+                    </div>
+
+                    <!-- Tombol Aksi Utama -->
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="checkSimulasi()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2 rounded-lg text-xs flex items-center justify-center gap-1 shadow-md transition duration-200">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i> Cek Hasil
+                        </button>
+                        <button id="play-melody-btn" onclick="playMelody()" disabled class="bg-slate-800 text-slate-500 cursor-not-allowed font-bold py-2 rounded-lg text-xs flex items-center justify-center gap-1 transition duration-200">
+                            <i data-lucide="music" class="w-4 h-4"></i> Putar Melodi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Panel Kanan: Workspace Urutan Baris -->
+                <div class="col-span-8 bg-slate-950/40 rounded-xl border border-slate-800/80 p-3 flex flex-col justify-between overflow-hidden">
+                    <div class="flex justify-between items-center mb-1">
+                        <h3 class="text-xs font-bold uppercase text-amber-400 flex items-center gap-1">
+                            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+                            Susun Lirik Sesuai Struktur Padalingsa
+                        </h3>
+                        <span class="text-[10px] text-slate-500">Klik baris lirik untuk menukar posisinya</span>
+                    </div>
+
+                    <!-- Kotak Petunjuk Urutan -->
+                    <div class="grid grid-cols-12 gap-2 text-center text-[9px] font-bold uppercase text-slate-500 mb-1">
+                        <div class="col-span-1">No</div>
+                        <div class="col-span-7 text-left pl-2">Gatra (Baris Lirik Tembang)</div>
+                        <div class="col-span-2">Suku Kata</div>
+                        <div class="col-span-2">Ujung Vokal</div>
+                    </div>
+
+                    <!-- Area Baris Lirik (Interaktif) -->
+                    <div id="lirik-container" class="space-y-1.5 overflow-y-auto custom-scrollbar flex-grow pr-1">
+                        <!-- Baris lirik dinamis dihasilkan via JS -->
+                    </div>
+
+                    <div class="mt-2 bg-slate-900/50 p-2 rounded-lg text-[10px] text-slate-400 flex justify-between items-center border border-slate-800/50">
+                        <span>💡 <strong class="text-amber-500">Analisis:</strong> Hitung suku kata (Guru Bilangan) dan suara vokal akhir (Guru Dingdong) tiap baris.</span>
+                        <button onclick="shuffleLirik()" class="text-amber-500 hover:text-amber-400 flex items-center gap-1 font-bold">
+                            <i data-lucide="refresh-cw" class="w-3 h-3"></i> Acak Ulang
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- TAB 4: LKPD (LEMBAR KERJA PESERTA DIDIK) -->
+            <div id="tab-lkpd" class="tab-content hidden h-full grid grid-cols-12 gap-4">
+                <div class="col-span-4 bg-slate-950/60 rounded-xl border border-slate-800 p-4 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-amber-500 tracking-wider uppercase">Evaluasi Belajar</span>
+                        <h2 class="text-lg font-bold text-white mt-1 mb-2">LKPD Kelas X</h2>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-2">
+                            Ayo uji pemahamanmu secara langsung mengenai Sekar Alit dengan menyelesaikan soal-soal interaktif di sebelah kanan.
+                        </p>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Hasil jawabanmu akan dihitung secara langsung untuk melihat tingkat pemahaman materimu hari ini.
+                        </p>
+                    </div>
+                    
+                    <!-- Nilai Kelulusan & Score -->
+                    <div class="bg-slate-900 border border-slate-800 p-3 rounded-lg flex flex-col items-center justify-center">
+                        <span class="text-[10px] text-slate-500 uppercase tracking-widest block mb-1">Skor Evaluasi Kamu</span>
+                        <div id="lkpd-score" class="text-3xl font-black text-amber-400">0 / 100</div>
+                        <span class="text-[9px] text-slate-500 mt-1">KKM target kelulusan: 75</span>
+                    </div>
+                </div>
+
+                <div class="col-span-8 bg-slate-950/40 rounded-xl border border-slate-800/80 p-4 flex flex-col justify-between overflow-hidden">
+                    <div class="overflow-y-auto custom-scrollbar flex-grow space-y-4 pr-1">
+                        
+                        <!-- Pertanyaan 1 -->
+                        <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800">
+                            <p class="text-xs font-bold text-white mb-2">1. Aturan susunan vokal pada setiap akhir baris Sekar Alit disebut...</p>
+                            <div class="grid grid-cols-2 gap-2 text-xs">
+                                <label class="flex items-center gap-2 p-2 bg-slate-950/40 rounded hover:bg-slate-950/80 cursor-pointer border border-transparent hover:border-amber-500/30">
+                                    <input type="radio" name="q1" value="a" onclick="gradeLKPD()" class="accent-amber-500">
+                                    <span>a. Guru Gatra</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2 bg-slate-950/40 rounded hover:bg-slate-950/80 cursor-pointer border border-transparent hover:border-amber-500/30">
+                                    <input type="radio" name="q1" value="b" onclick="gradeLKPD()" class="accent-amber-500">
+                                    <span>b. Guru Bilangan</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2 bg-slate-950/40 rounded hover:bg-slate-950/80 cursor-pointer border border-transparent hover:border-amber-500/30">
+                                    <input type="radio" name="q1" value="c" onclick="gradeLKPD()" class="accent-amber-500">
+                                    <span>c. Guru Dingdong</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2 bg-slate-950/40 rounded hover:bg-slate-950/80 cursor-pointer border border-transparent hover:border-amber-500/30">
+                                    <input type="radio" name="q1" value="d" onclick="gradeLKPD()" class="accent-amber-500">
+                                    <span>d. Guru Lagu</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Pertanyaan 2 -->
+                        <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800">
+                            <p class="text-xs font-bold text-white mb-2">2. Pupuh Ginada memiliki karakter rasa (sasmita) yang cenderung...</p>
+                            <div class="grid grid-cols-2 gap-2 text-xs">
+                                <label class="flex items-center gap-2 p-2 bg-slate-950/40 rounded hover:bg-slate-950/80 cursor-pointer border border-transparent hover:border-amber-500/30">
+                                    <input type="radio" name="q2" value="a" onclick="gradeLKPD()" class="accent-amber-500">
+                                    <span>a. Sedih, lara, kecewa</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2 bg-slate-950/40 rounded hover:bg-slate-950/80 cursor-pointer border border-transparent hover:border-amber-500/30">
+                                    <input type="radio" name="q2" value="b" onclick="gradeLKPD()" class="accent-amber-500">
+                                    <span>b. Riang, gembira, asih</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2 bg-slate-950/40 rounded hover:bg-slate-950/80 cursor-pointer border border-transparent hover:border-amber-500/30">
+                                    <input type="radio" name="q2" value="c" onclick="gradeLKPD()" class="accent-amber-500">
+                                    <span>c. Marah, tegang, galak</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2 bg-slate-950/40 rounded hover:bg-slate-950/80 cursor-pointer border border-transparent hover:border-amber-500/30">
+                                    <input type="radio" name="q2" value="d" onclick="gradeLKPD()" class="accent-amber-500">
+                                    <span>d. Lucu, canda tawa</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Pertanyaan 3 -->
+                        <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800">
+                            <p class="text-xs font-bold text-white mb-2">3. Padalingsa Pupuh Ginanti yang tepat di bawah ini adalah...</p>
+                            <div class="grid grid-cols-2 gap-2 text-xs">
+                                <label class="flex items-center gap-2 p-2 bg-slate-950/40 rounded hover:bg-slate-950/80 cursor-pointer border border-transparent hover:border-amber-500/30">
+                                    <input type="radio" name="q3" value="a" onclick="gradeLKPD()" class="accent-amber-500">
+                                    <span>a. 8u, 8i, 8a, 8i, 8a, 8i</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2 bg-slate-950/40 rounded hover:bg-slate-950/80 cursor-pointer border border-transparent hover:border-amber-500/30">
+                                    <input type="radio" name="q3" value="b" onclick="gradeLKPD()" class="accent-amber-500">
+                                    <span>b. 8a, 8i, 8a, 8u, 8a, 4i, 8a</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2 bg-slate-950/40 rounded hover:bg-slate-950/80 cursor-pointer border border-transparent hover:border-amber-500/30">
+                                    <input type="radio" name="q3" value="c" onclick="gradeLKPD()" class="accent-amber-500">
+                                    <span>c. 4u, 8i, 6a, 8i, 8a</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2 bg-slate-950/40 rounded hover:bg-slate-950/80 cursor-pointer border border-transparent hover:border-amber-500/30">
+                                    <input type="radio" name="q3" value="d" onclick="gradeLKPD()" class="accent-amber-500">
+                                    <span>d. 8i, 8a, 8o, 8a, 8a, 8i, 8u</span>
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: PENGEMBANG -->
+            <div id="tab-pengembang" class="tab-content hidden h-full grid grid-cols-12 gap-4">
+                <div class="col-span-4 bg-slate-950/60 rounded-xl border border-slate-800 p-4 flex flex-col justify-between items-center text-center">
+                    <div class="w-full flex flex-col items-center">
+                        <!-- Frame Foto Pengembang dengan Efek Glow Bali -->
+                        <div class="w-28 h-28 rounded-full bg-gradient-to-tr from-amber-600 via-yellow-500 to-amber-400 p-1 mb-3 shadow-lg shadow-amber-500/20 relative flex items-center justify-center overflow-hidden">
+                            <!-- Background lingkaran dalam bermotif glow -->
+                            <div class="absolute inset-1 bg-slate-900 rounded-full z-0"></div>
+                            
+                            <!-- Canvas untuk memproses Penghapusan Latar Belakang Merah (Chroma Key) -->
+                            <canvas id="canvas-author" class="w-full h-full object-cover rounded-full z-10 hidden"></canvas>
+                            
+                            <!-- Fallback Image jika canvas terblokir CORS local file (tetap tampil proporsional melingkar) -->
+                            <img id="author-img-fallback" class="w-full h-full object-cover rounded-full z-10 hidden" alt="Kadek Desy Mirdana Sari, S.Pd.">
+
+                            <!-- SVG Avatar Pengembang Bali (Default saat loading) -->
+                            <div id="avatar-fallback" class="w-full h-full bg-slate-900 rounded-full flex items-center justify-center overflow-hidden z-10">
+                                <svg class="w-16 h-16 text-amber-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="text-sm font-bold text-white tracking-wide">Kadek Desy Mirdana Sari, S.Pd.</h3>
+                        <p class="text-[9px] text-amber-400 font-semibold tracking-wider uppercase mt-0.5">Pengembang Media / Guru Bahasa Bali</p>
+                        <p class="text-[10px] text-slate-500 font-bold tracking-widest mt-1">SMA NEGERI 1 SUKASADA</p>
+                        
+                        <p class="text-[11px] text-slate-400 mt-2 px-2 leading-relaxed">
+                            Berkomitmen melestarikan Sastra Bali melalui media interaktif berbasis teknologi virtual kelas dunia.
+                        </p>
+                    </div>
+                    <div class="w-full bg-slate-900/80 p-2 rounded-lg border border-slate-800 text-[10px] text-slate-500">
+                        © 2026 SMAN 1 Sukasada. All Rights Reserved.
+                    </div>
+                </div>
+
+                <div class="col-span-8 bg-slate-950/40 rounded-xl border border-slate-800/80 p-4 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-amber-500 tracking-wider uppercase">Tentang Media Lab</span>
+                        <h2 class="text-base font-bold text-white mt-1 mb-2">Inovasi Pembelajaran Sastra Bali</h2>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                            Lab Maya Sekar Alit dirancang menggunakan standar teknologi web modern (HTML5, Tailwind CSS, JS ES6, dan Web Audio API). Media pembelajaran ini bertujuan memberikan pengalaman praktis bagi siswa dalam memahami struktur padalingsa secara konkret dan menyenangkan.
+                        </p>
+                        <div class="grid grid-cols-2 gap-3 mt-2 text-xs">
+                            <div class="p-3 bg-slate-900 rounded-lg border border-slate-800">
+                                <h4 class="font-bold text-amber-400">Sasaran Pembelajaran</h4>
+                                <p class="text-[10px] text-slate-400 mt-0.5">Memahami, menganalisis, dan mempraktikkan pembacaan aturan tembang Macapat (Sekar Alit) Bali.</p>
+                            </div>
+                            <div class="p-3 bg-slate-900 rounded-lg border border-slate-800">
+                                <h4 class="font-bold text-amber-400">Teknologi Tersemat</h4>
+                                <p class="text-[10px] text-slate-400 mt-0.5">Sintesis Nada Audio Web Dinamis, Drag/Click Sorter, Evaluator Logika Padalingsa.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end gap-2 text-xs pt-4 border-t border-slate-800/60">
+                        <span class="text-[10px] text-slate-500 self-center">Versi Aplikasi: 2.5-VirtualLab</span>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- FOOTER & TAB NAVIGATION -->
+        <footer class="bg-slate-950 border-t border-amber-500/30 px-4 py-2 flex justify-between items-center z-10">
+            <!-- Navigasi Tab -->
+            <nav class="flex gap-1">
+                <button onclick="switchTab('teori')" id="btn-tab-teori" class="tab-btn px-4 py-2 rounded-lg text-xs font-bold transition duration-200 flex items-center gap-1.5 bg-amber-500 text-slate-950">
+                    <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Teori
+                </button>
+                <button onclick="switchTab('prosedur')" id="btn-tab-prosedur" class="tab-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition duration-200 flex items-center gap-1.5 hover:bg-slate-900">
+                    <i data-lucide="list-ordered" class="w-3.5 h-3.5"></i> Prosedur
+                </button>
+                <button onclick="switchTab('simulasi')" id="btn-tab-simulasi" class="tab-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition duration-200 flex items-center gap-1.5 hover:bg-slate-900 pulse-btn">
+                    <i data-lucide="play" class="w-3.5 h-3.5"></i> Simulasi Lab
+                </button>
+                <button onclick="switchTab('lkpd')" id="btn-tab-lkpd" class="tab-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition duration-200 flex items-center gap-1.5 hover:bg-slate-900">
+                    <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i> LKPD
+                </button>
+                <button onclick="switchTab('pengembang')" id="btn-tab-pengembang" class="tab-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition duration-200 flex items-center gap-1.5 hover:bg-slate-900">
+                    <i data-lucide="user" class="w-3.5 h-3.5"></i> Pengembang
+                </button>
+            </nav>
+
+            <!-- Identitas Sekolah -->
+            <div class="flex items-center gap-2">
+                <div class="text-right">
+                    <p class="text-[10px] text-slate-400 font-bold leading-none">SMA NEGERI 1 SUKASADA</p>
+                    <span class="text-[8px] text-slate-500 tracking-wide uppercase">Cerdas • Berbudaya • Berteknologi</span>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Database Sekar Alit
+        const pupuhData = {
+            ginada: {
+                title: "Pupuh Ginada",
+                sasmitan: "Sedih, Kecewa, Prihatin",
+                desc: "Pupuh Ginada sering digunakan untuk menceritakan kesedihan, keluh kesah kehidupan, atau suasana melankolis. Padalingsanya memiliki 7 baris gatra.",
+                padalingsa: [
+                    { gatra: 1, gatraText: "8a", gatraNum: 8, vokal: 'a' },
+                    { gatra: 2, gatraText: "8i", gatraNum: 8, vokal: 'i' },
+                    { gatra: 3, gatraText: "8a", gatraNum: 8, vokal: 'a' },
+                    { gatra: 4, gatraText: "8u", gatraNum: 8, vokal: 'u' },
+                    { gatra: 5, gatraText: "8a", gatraNum: 8, vokal: 'a' },
+                    { gatra: 6, gatraText: "4i", gatraNum: 4, vokal: 'i' },
+                    { gatra: 7, gatraText: "8a", gatraNum: 8, vokal: 'a' }
+                ],
+                lirik: [
+                    { text: "Eda ngaden dewek bisa", syllables: 8, vokal: 'a', order: 1 },
+                    { text: "Depang anake ngadanin", syllables: 8, vokal: 'i', order: 2 },
+                    { text: "Geginane dadi urat", syllables: 8, vokal: 'a', order: 3 },
+                    { text: "Saling sangih saling tutur", syllables: 8, vokal: 'u', order: 4 },
+                    { text: "Mapan ada luhur ipun", syllables: 8, vokal: 'a', order: 5 },
+                    { text: "Bintang luhur", syllables: 4, vokal: 'i', order: 6 },
+                    { text: "Neked di keneh paling tegeh", syllables: 8, vokal: 'a' }
+                ],
+                notes: [330, 392, 440, 493, 587, 659, 783] 
+            },
+            ginanti: {
+                title: "Pupuh Ginanti",
+                sasmitan: "Kasih Sayang, Senang, Asih",
+                desc: "Pupuh Ginanti bertemakan tentang rasa cinta kasih, kesenangan, persahabatan, atau petuah bijak yang penuh kelembutan.",
+                padalingsa: [
+                    { gatra: 1, gatraText: "8u", gatraNum: 8, vokal: 'u' },
+                    { gatra: 2, gatraText: "8i", gatraNum: 8, vokal: 'i' },
+                    { gatra: 3, gatraText: "8a", gatraNum: 8, vokal: 'a' },
+                    { gatra: 4, gatraText: "8i", gatraNum: 8, vokal: 'i' },
+                    { gatra: 5, gatraText: "8a", gatraNum: 8, vokal: 'a' },
+                    { gatra: 6, gatraText: "8i", gatraNum: 8, vokal: 'i' }
+                ],
+                lirik: [
+                    { text: "Saking luhur ida tedun", syllables: 8, vokal: 'u', order: 1 },
+                    { text: "Nunas kerta ring hyang widhi", syllables: 8, vokal: 'i', order: 2 },
+                    { text: "Sembah suksma ring bhuana", syllables: 8, vokal: 'a', order: 3 },
+                    { text: "Nunas rupa sane luwih", syllables: 8, vokal: 'i', order: 4 },
+                    { text: "Mangda kerta ipun sami", syllables: 8, vokal: 'a', order: 5 },
+                    { text: "Uling dewek nyaning ririh", syllables: 8, vokal: 'i', order: 6 }
+                ],
+                notes: [392, 440, 493, 587, 659, 783]
+            },
+            maskumambang: {
+                title: "Pupuh Maskumambang",
+                sasmitan: "Sedih, Sengsara, Berduka",
+                desc: "Menggambarkan kesedihan mendalam, nestapa, penderitaan hidup, atau rasa duka cita yang mendalam.",
+                padalingsa: [
+                    { gatra: 1, gatraText: "4u", gatraNum: 4, vokal: 'u' },
+                    { gatra: 2, gatraText: "8i", gatraNum: 8, vokal: 'i' },
+                    { gatra: 3, gatraText: "6a", gatraNum: 6, vokal: 'a' },
+                    { gatra: 4, gatraText: "8i", gatraNum: 8, vokal: 'i' },
+                    { gatra: 5, gatraText: "8a", gatraNum: 8, vokal: 'a' }
+                ],
+                lirik: [
+                    { text: "Keneh puyung", syllables: 4, vokal: 'u', order: 1 },
+                    { text: "Tusing ada anak nresnin", syllables: 8, vokal: 'i', order: 2 },
+                    { text: "Melahang ya jaga", syllables: 6, vokal: 'a', order: 3 },
+                    { text: "Sangkan idupe dadi sedih", syllables: 8, vokal: 'i', order: 4 },
+                    { text: "Mapan sengkala teka", syllables: 8, vokal: 'a', order: 5 }
+                ],
+                notes: [330, 392, 440, 493, 587]
+            },
+            semarandana: {
+                title: "Pupuh Semarandana",
+                sasmitan: "Sedih, Cinta, Belas Kasih",
+                desc: "Sangat identik dengan kisah percintaan yang menyedihkan, rindu, duka lara, ataupun wejangan hidup yang menyentuh perasaan.",
+                padalingsa: [
+                    { gatra: 1, gatraText: "8i", gatraNum: 8, vokal: 'i' },
+                    { gatra: 2, gatraText: "8a", gatraNum: 8, vokal: 'a' },
+                    { gatra: 3, gatraText: "8o", gatraNum: 8, vokal: 'o' },
+                    { gatra: 4, gatraText: "8a", gatraNum: 8, vokal: 'a' },
+                    { gatra: 5, gatraText: "8a", gatraNum: 8, vokal: 'a' },
+                    { gatra: 6, gatraText: "8i", gatraNum: 8, vokal: 'i' },
+                    { gatra: 7, gatraText: "8u", gatraNum: 8, vokal: 'u' }
+                ],
+                lirik: [], // Hanya teori saja
+                notes: []
+            }
+        };
+
+        // State Global Lab
+        let isMuted = false;
+        let selectedTeori = 'ginada';
+        let simulasiPupuh = 'ginada';
+        let currentLirikOrder = [];
+        let isSimulasiCorrect = false;
+
+        // Audio Context (Web Audio API)
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        // Sintesis Gamelan Bali Kaya Detail (Efek Ombak Akustik)
+        function playGamelanNote(frequency, duration = 0.8) {
+            if (isMuted) return;
+            initAudio();
+            
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const now = audioCtx.currentTime;
+
+            // Membuat sepasang oscillator (Detuned) untuk mensimulasikan getaran gangsa Bali (ombak)
+            const osc1 = audioCtx.createOscillator();
+            const osc2 = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            osc1.type = 'triangle';
+            osc2.type = 'sine';
+
+            // Detune halus 4 Hz untuk menciptakan efek resonansi perunggu gamelan asli
+            osc1.frequency.setValueAtTime(frequency, now);
+            osc2.frequency.setValueAtTime(frequency + 4, now);
+
+            // Pembentukan Envelope Amplitudo (Sustain & Decay bilah perunggu)
+            gainNode.gain.setValueAtTime(0, now);
+            gainNode.gain.linearRampToValueAtTime(0.35, now + 0.05); // Attack cepat
+            gainNode.gain.exponentialRampToValueAtTime(0.001, now + duration); // Decay perlahan
+
+            osc1.connect(gainNode);
+            osc2.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + duration);
+            osc2.stop(now + duration);
+        }
+
+        // Suara Upacara GONG Bali (Saat Mulai Belajar & Reset)
+        function playGongSound() {
+            if (isMuted) return;
+            initAudio();
+            const now = audioCtx.currentTime;
+            
+            // Gong terdiri dari nada dasar sangat rendah & harmonics logam yang kaya
+            const frequencies = [75, 112, 150, 220]; 
+            frequencies.forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                
+                osc.type = (idx === 0) ? 'sine' : 'triangle';
+                osc.frequency.setValueAtTime(freq, now);
+                
+                gainNode.gain.setValueAtTime(0, now);
+                gainNode.gain.linearRampToValueAtTime(idx === 0 ? 0.6 : 0.2, now + 0.1);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + 2.5); // Decay sangat panjang khas Gong
+                
+                osc.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 2.6);
+            });
+        }
+
+        // Putar suara klik UI singkat
+        function playClickSound() {
+            if (isMuted) return;
+            initAudio();
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(1000, audioCtx.currentTime);
+            gainNode.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.1);
+        }
+
+        // Putar suara Sukses/Benar
+        function playSuccessSound() {
+            if (isMuted) return;
+            initAudio();
+            const notes = [330, 392, 440, 587]; // Melodi Selendro Naik
+            notes.forEach((freq, index) => {
+                setTimeout(() => {
+                    playGamelanNote(freq, 0.6);
+                }, index * 150);
+            });
+        }
+
+        // Putar suara Gagal/Salah
+        function playErrorSound() {
+            if (isMuted) return;
+            initAudio();
+            const notes = [220, 196]; // Nada berat rendah
+            notes.forEach((freq, index) => {
+                setTimeout(() => {
+                    playGamelanNote(freq, 0.7);
+                }, index * 200);
+            });
+        }
+
+        // Proses Penghapusan Background Merah secara Real-time dengan HTML5 Canvas
+        function removeRedBackground() {
+            const img = new Image();
+            img.src = 'Untitled-2.jpg';
+            
+            img.onload = function() {
+                const canvas = document.getElementById('canvas-author');
+                const ctx = canvas.getContext('2d');
+                
+                // Menyamakan proporsi dimensi canvas
+                const maxDim = 120;
+                const scale = maxDim / Math.max(img.width, img.height);
+                canvas.width = img.width * scale;
+                canvas.height = img.height * scale;
+                
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                
+                try {
+                    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const data = imgData.data;
+                    
+                    // Filter deteksi piksel merah (Red background removal)
+                    for (let i = 0; i < data.length; i += 4) {
+                        const r = data[i];
+                        const g = data[i+1];
+                        const b = data[i+2];
+                        
+                        // Menargetkan piksel merah pekat khas background pasfoto resmi
+                        if (r > 130 && g < 75 && b < 75 && (r - g) > 80 && (r - b) > 80) {
+                            data[i+3] = 0; // Mengubah opacity latar menjadi transparan
+                        }
+                    }
+                    
+                    ctx.putImageData(imgData, 0, 0);
+                    
+                    // Sembunyikan ikon fallback, tampilkan canvas hasil pemrosesan
+                    document.getElementById('avatar-fallback').classList.add('hidden');
+                    canvas.classList.remove('hidden');
+                } catch (e) {
+                    // Fallback jika terjadi kendala sekuriti CORS lokal (menggunakan tag img dengan style cover)
+                    console.log("Menggunakan gaya fallback img.");
+                    const fallbackImg = document.getElementById('author-img-fallback');
+                    fallbackImg.src = 'Untitled-2.jpg';
+                    fallbackImg.classList.remove('hidden');
+                    document.getElementById('avatar-fallback').classList.add('hidden');
+                }
+            };
+            
+            img.onerror = function() {
+                console.log("Foto asli tidak ditemukan, mengaktifkan ilustrasi bawaan.");
+            };
+        }
+
+        // Mulai Transisi Loading Layar
+        function startAppLoading() {
+            initAudio();
+            playGongSound(); // Gong pembuka upacara lab maya!
+            
+            // Sembunyikan welcome screen
+            document.getElementById('screen-welcome').classList.add('hidden');
+            
+            // Tampilkan loading screen
+            const screenLoading = document.getElementById('screen-loading');
+            screenLoading.classList.remove('hidden');
+
+            const statusText = document.getElementById('loading-status');
+            const loadingBar = document.getElementById('loading-bar');
+            const percentageText = document.getElementById('loading-percentage');
+
+            const loadingPhases = [
+                { progress: 20, text: "Membuka lembaran lontar sastra..." },
+                { progress: 50, text: "Menyetel bilah-bilah Gamelan gangsa..." },
+                { progress: 80, text: "Menyelaraskan rumus hukum Padalingsa..." },
+                { progress: 100, text: "Lab Maya Sekar Alit Siap!" }
+            ];
+
+            let phaseIndex = 0;
+            let progress = 0;
+
+            const interval = setInterval(() => {
+                if (progress < 100) {
+                    progress += 2;
+                    loadingBar.style.width = `${progress}%`;
+                    percentageText.innerText = `${progress}% Terisi`;
+
+                    // Update fase deskripsi loading
+                    if (phaseIndex < loadingPhases.length && progress >= loadingPhases[phaseIndex].progress) {
+                        statusText.innerText = loadingPhases[phaseIndex].text;
+                        playGamelanNote(587, 0.2);
+                        phaseIndex++;
+                    }
+                } else {
+                    clearInterval(interval);
+                    // Masuk ke Lab Utama setelah delay singkat
+                    setTimeout(() => {
+                        screenLoading.classList.add('hidden');
+                        switchTab('teori');
+                    }, 500);
+                }
+            }, 50);
+        }
+
+        // Inisialisasi Halaman Utama
+        window.onload = function() {
+            lucide.createIcons();
+            selectTeoriDetail('ginada');
+            loadSimulasiPupuh();
+            removeRedBackground(); // Menjalankan filter background removal secara otomatis
+        }
+
+        // Navigasi Tab
+        function switchTab(tabId) {
+            playClickSound();
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-amber-500', 'text-slate-950');
+                btn.classList.add('text-slate-400', 'hover:text-white', 'hover:bg-slate-900');
+            });
+
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            const targetBtn = document.getElementById(`btn-tab-${tabId}`);
+            targetBtn.classList.remove('text-slate-400', 'hover:text-white', 'hover:bg-slate-900');
+            targetBtn.classList.add('bg-amber-500', 'text-slate-950');
+        }
+
+        // Toggle Mute Suara
+        function toggleMute() {
+            isMuted = !isMuted;
+            const icon = document.getElementById('sound-icon');
+            const text = document.getElementById('sound-text');
+            if (isMuted) {
+                icon.setAttribute('data-lucide', 'volume-x');
+                text.innerText = "Suara: Mati";
+            } else {
+                icon.setAttribute('data-lucide', 'volume-2');
+                text.innerText = "Suara: Aktif";
+                initAudio();
+                playClickSound();
+            }
+            lucide.createIcons();
+        }
+
+        // Pengendali Teori Tab Detail
+        function selectTeoriDetail(key) {
+            selectedTeori = key;
+            const data = pupuhData[key];
+            document.getElementById('teori-title').innerText = data.title;
+            document.getElementById('teori-sasmitan').innerText = "Rasa: " + data.sasmitan;
+            document.getElementById('teori-desc').innerText = data.desc;
+            
+            // Mainkan demo nada instan
+            if (data.notes && data.notes.length > 0) {
+                playGamelanNote(data.notes[0], 0.8);
+            } else {
+                playClickSound();
+            }
+        }
+
+        // Memuat Materi ke Dalam Simulasi
+        function loadSimulasiPupuh() {
+            simulasiPupuh = document.getElementById('simulasi-pupuh-select').value;
+            const pData = pupuhData[simulasiPupuh];
+
+            // 1. Gambar target padalingsa
+            const containerTarget = document.getElementById('padalingsa-target-container');
+            containerTarget.innerHTML = '';
+            pData.padalingsa.forEach(g => {
+                containerTarget.innerHTML += `
+                    <div class="bg-slate-900 border border-slate-800 p-1.5 rounded text-center">
+                        <p class="text-[9px] text-slate-500 leading-none">Gatra ${g.gatra}</p>
+                        <p class="text-xs font-black text-amber-400 mt-1">${g.gatraText}</p>
+                    </div>
+                `;
+            });
+
+            // 2. Acak Lirik
+            currentLirikOrder = [...pData.lirik];
+            shuffleArray(currentLirikOrder);
+            renderLirikWorkspace();
+
+            // 3. Reset Status Evaluasi
+            const badge = document.getElementById('validation-badge');
+            badge.className = "px-2 py-0.5 rounded text-[9px] font-extrabold bg-slate-800 text-slate-400 uppercase tracking-widest";
+            badge.innerText = "Belum Dicek";
+            
+            const feedback = document.getElementById('validation-feedback');
+            feedback.innerHTML = "Silakan susun baris lirik di samping terlebih dahulu!";
+            feedback.className = "bg-slate-900/80 border border-slate-800 rounded-lg p-2 min-h-[45px] flex items-center justify-center text-center text-xs text-slate-400";
+
+            // Matikan tombol play melodi
+            const playBtn = document.getElementById('play-melody-btn');
+            playBtn.disabled = true;
+            playBtn.className = "bg-slate-800 text-slate-500 cursor-not-allowed font-bold py-2 rounded-lg text-xs flex items-center justify-center gap-1 transition duration-200";
+            isSimulasiCorrect = false;
+        }
+
+        // Render Antarmuka Workspace Lirik
+        function renderLirikWorkspace() {
+            const container = document.getElementById('lirik-container');
+            container.innerHTML = '';
+            currentLirikOrder.forEach((item, index) => {
+                container.innerHTML += `
+                    <div onclick="moveLirik(${index})" class="group cursor-pointer bg-slate-900 hover:bg-slate-850 p-2 rounded-lg border border-slate-800 hover:border-amber-500/40 transition duration-150 grid grid-cols-12 gap-2 text-center items-center">
+                        <div class="col-span-1 text-[10px] font-bold text-slate-500 bg-slate-950 w-5 h-5 rounded-full flex items-center justify-center mx-auto">${index + 1}</div>
+                        <div class="col-span-7 text-left pl-2 text-xs font-semibold text-slate-200 group-hover:text-amber-300 transition-colors">${item.text}</div>
+                        <div class="col-span-2 text-xs font-mono text-slate-400 bg-slate-950/40 py-1 rounded">${item.syllables}</div>
+                        <div class="col-span-2 text-xs font-mono font-bold text-amber-400 bg-slate-950/40 py-1 rounded uppercase">${item.vokal}</div>
+                    </div>
+                `;
+            });
+        }
+
+        // Interaksi Klik Baris Lirik (Memindahkan Urutan)
+        function moveLirik(index) {
+            playClickSound();
+            if (index === 0) {
+                const item = currentLirikOrder.shift();
+                currentLirikOrder.push(item);
+            } else {
+                const temp = currentLirikOrder[index];
+                currentLirikOrder[index] = currentLirikOrder[index - 1];
+                currentLirikOrder[index - 1] = temp;
+            }
+            renderLirikWorkspace();
+        }
+
+        // Mengacak Lirik Ulang
+        function shuffleLirik() {
+            playClickSound();
+            shuffleArray(currentLirikOrder);
+            renderLirikWorkspace();
+        }
+
+        // Helper Pengacak Array
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        // Validasi Urutan Lirik Terhadap Padalingsa
+        function checkSimulasi() {
+            const pData = pupuhData[simulasiPupuh];
+            let isCorrect = true;
+            let errorGatra = -1;
+
+            for (let i = 0; i < pData.padalingsa.length; i++) {
+                const target = pData.padalingsa[i];
+                const current = currentLirikOrder[i];
+
+                if (!current || current.syllables !== target.gatraNum || current.vokal !== target.vokal) {
+                    isCorrect = false;
+                    errorGatra = i + 1;
+                    break;
+                }
+            }
+
+            const badge = document.getElementById('validation-badge');
+            const feedback = document.getElementById('validation-feedback');
+            const playBtn = document.getElementById('play-melody-btn');
+
+            if (isCorrect) {
+                playSuccessSound();
+                badge.className = "px-2 py-0.5 rounded text-[9px] font-extrabold bg-emerald-600 text-white uppercase tracking-widest";
+                badge.innerText = "BENAR";
+                feedback.className = "bg-emerald-950/40 border border-emerald-500/30 rounded-lg p-2 min-h-[45px] flex items-center justify-center text-center text-xs text-emerald-400";
+                feedback.innerHTML = `Selamat! Susunan bait ${pData.title} Anda 100% akurat sesuai pakem Padalingsa Bali. Silakan dengarkan keindahan melodi tembangnya!`;
+                
+                // Aktifkan putar melodi
+                playBtn.disabled = false;
+                playBtn.className = "bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2 rounded-lg text-xs flex items-center justify-center gap-1 transition duration-200 cursor-pointer";
+                isSimulasiCorrect = true;
+            } else {
+                playErrorSound();
+                badge.className = "px-2 py-0.5 rounded text-[9px] font-extrabold bg-rose-600 text-white uppercase tracking-widest";
+                badge.innerText = "ADA SALAH";
+                feedback.className = "bg-rose-950/40 border border-rose-500/30 rounded-lg p-2 min-h-[45px] flex items-center justify-center text-center text-xs text-rose-400";
+                feedback.innerHTML = `Periksa kembali urutan baris ke-${errorGatra}. Nilai suku kata atau vokal akhirnya belum sesuai dengan syarat Padalingsa!`;
+                
+                // Matikan putar melodi
+                playBtn.disabled = true;
+                playBtn.className = "bg-slate-800 text-slate-500 cursor-not-allowed font-bold py-2 rounded-lg text-xs flex items-center justify-center gap-1 transition duration-200";
+                isSimulasiCorrect = false;
+            }
+        }
+
+        // Putar Alur Melodi Virtual Sekar Alit
+        function playMelody() {
+            if (!isSimulasiCorrect) return;
+            const pData = pupuhData[simulasiPupuh];
+            
+            pData.notes.forEach((freq, idx) => {
+                setTimeout(() => {
+                    highlightPlayingRow(idx);
+                    playGamelanNote(freq, 1.2);
+                }, idx * 1000);
+            });
+
+            setTimeout(() => {
+                highlightPlayingRow(-1);
+            }, pData.notes.length * 1000);
+        }
+
+        function highlightPlayingRow(idx) {
+            const rows = document.getElementById('lirik-container').children;
+            for (let i = 0; i < rows.length; i++) {
+                if (i === idx) {
+                    rows[i].classList.add('bg-amber-500/20', 'border-amber-400');
+                } else {
+                    rows[i].classList.remove('bg-amber-500/20', 'border-amber-400');
+                }
+            }
+        }
+
+        // Evaluasi Penilaian Mandiri LKPD Interaktif Siswa
+        function gradeLKPD() {
+            playClickSound();
+            let score = 0;
+            
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            const q3 = document.querySelector('input[name="q3"]:checked');
+
+            if (q1 && q1.value === 'c') score += 34; // Guru Dingdong
+            if (q2 && q2.value === 'a') score += 33; // Sedih (Ginada)
+            if (q3 && q3.value === 'a') score += 33; // 8u, 8i, 8a, 8i, 8a, 8i (Ginanti)
+
+            const scoreDisplay = document.getElementById('lkpd-score');
+            scoreDisplay.innerText = score + " / 100";
+            
+            if (score === 100) {
+                scoreDisplay.className = "text-3xl font-black text-emerald-400";
+                playSuccessSound();
+            } else if (score >= 60) {
+                scoreDisplay.className = "text-3xl font-black text-amber-400";
+            } else {
+                scoreDisplay.className = "text-3xl font-black text-rose-500";
+            }
+        }
+
+        // Reset Lab Virtual
+        function resetLab() {
+            playGongSound(); // Gong penanda reset upacara lab
+            
+            // Tampilkan kembali welcome screen untuk penyegaran awal
+            document.getElementById('screen-welcome').classList.remove('hidden');
+            document.getElementById('screen-loading').classList.add('hidden');
+            
+            // Reset Dropdown
+            document.getElementById('simulasi-pupuh-select').value = 'ginada';
+            
+            // Reset LKPD Pilihan Ganda
+            document.querySelectorAll('input[type="radio"]').forEach(radio => radio.checked = false);
+            document.getElementById('lkpd-score').innerText = "0 / 100";
+            document.getElementById('lkpd-score').className = "text-3xl font-black text-amber-400";
+
+            // Muat ulang simulasi
+            loadSimulasiPupuh();
+            switchTab('teori');
+        }
+    </script>
+</body>
+</html>
